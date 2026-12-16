@@ -1,7 +1,6 @@
 name: Refresh Liquid Glass GitHub Profile
 
 on:
-  # Poll because Actions cannot subscribe to arbitrary events across all owned repos.
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
@@ -29,7 +28,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - name: Generate repository and language glass tiles
+      - name: Install Pillow
+        run: python -m pip install Pillow
+      - name: Generate continuously animated glass tiles
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: pawarjivitesh
@@ -38,9 +39,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md generated-repositories-glass.svg generated-languages-glass.svg
+          git add README.md generated-repositories-glass.gif generated-languages-glass.gif
           if ! git diff --cached --quiet; then
-            git commit -m "chore: refresh dynamic GitHub profile"
+            git commit -m "chore: refresh animated liquid glass profile"
             git push
           else
             echo "Profile is already up to date."
