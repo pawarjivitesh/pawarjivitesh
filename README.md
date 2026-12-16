@@ -39,14 +39,14 @@ I enjoy turning ideas into practical software and learning by building projects.
 
 <div align="center">
   <img src="toolkit-glass.svg" width="100%" alt="Technology toolkit" />
-  <img src="generated-languages-glass.svg" width="100%" alt="Languages detected from public repositories" />
+  <img src="generated-languages-glass.gif" width="100%" alt="Languages detected from public repositories" />
 </div>
 
 ## ◈ All public repositories
 
 <!-- REPOSITORIES_START -->
 <div align="center">
-  <img src="generated-repositories-glass.svg" width="100%" alt="Automatically generated public repository glass tiles" />
+  <img src="generated-repositories-glass.gif" width="100%" alt="Continuously animated glass tiles for all public repositories" />
 </div>
 <!-- REPOSITORIES_END -->
 
