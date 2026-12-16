@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/liquid-glass-header.svg" width="100%" alt="Jivitesh Pawar — Developer, Liquid Glass profile header" />
+<img src="liquid-glass-header.svg" width="100%" alt="Jivitesh Pawar — Developer, Liquid Glass profile header" />
 
 <br/>
 
@@ -30,7 +30,7 @@ I enjoy turning ideas into practical software and learning by building projects.
 
 <br/>
 
-<img src="assets/glass-divider.svg" width="100%" alt="" />
+<img src="glass-divider.svg" width="100%" alt="" />
 
 ## ◈ About me
 
@@ -42,13 +42,13 @@ I enjoy turning ideas into practical software and learning by building projects.
 ## ◈ My toolkit
 
 <div align="center">
-  <img src="assets/toolkit-glass.svg" width="100%" alt="Technology toolkit displayed in translucent glass tiles" />
+  <img src="toolkit-glass.svg" width="100%" alt="Technology toolkit displayed in translucent glass tiles" />
 </div>
 
 ## ◈ Featured projects
 
 <div align="center">
-  <img src="assets/project-glass.svg" width="100%" alt="Featured project glass tiles" />
+  <img src="project-glass.svg" width="100%" alt="Featured project glass tiles" />
 </div>
 
 | Project | Description | |
