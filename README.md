@@ -51,6 +51,10 @@ I enjoy turning ideas into practical software and learning by building projects.
 <!-- REPOSITORIES_END -->
 
 <!-- REPOSITORY_LINKS_START -->
+- [pawarjivitesh](https://github.com/pawarjivitesh/pawarjivitesh) · `Python`
+- [OOP-mini-project-Employee-Payroll-System-](https://github.com/pawarjivitesh/OOP-mini-project-Employee-Payroll-System-) — A fully functional system to perform operations based on salary system of full time and part time employees.
+- [SCPL-Simulation](https://github.com/pawarjivitesh/SCPL-Simulation) — Mini project for SCPL · `Python`
+- [TR01](https://github.com/pawarjivitesh/TR01)
 <!-- REPOSITORY_LINKS_END -->
 
 ## ◈ GitHub activity
