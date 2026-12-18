@@ -1,82 +1,101 @@
-<div align="center">
+<p>
+  <a href="https://github.com/pawarjivitesh">
+    <picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-hero?username=pawarjivitesh&amp;skin=blueprint-cad&amp;avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F310705806%3Fu%3D5c0f8da5602512caf675d8903516d7a89b824bcd%26v%3D4&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-hero?username=pawarjivitesh&amp;skin=blueprint-cad&amp;avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F310705806%3Fu%3D5c0f8da5602512caf675d8903516d7a89b824bcd%26v%3D4&amp;mode=light" alt="pawarjivitesh — Architectural Blueprint CAD" width="100%"></picture>
+  </a>
+</p>
 
-<img src="liquid-glass-header.svg" width="100%" alt="Jivitesh Pawar — Developer" />
+<p>
+  <a href="https://github.com/pawarjivitesh"><picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-link?username=pawarjivitesh&amp;skin=blueprint-cad&amp;k=github&amp;i=0&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-link?username=pawarjivitesh&amp;skin=blueprint-cad&amp;k=github&amp;i=0&amp;mode=light" alt="@pawarjivitesh" height="32"></picture></a>
+  <a href="https://github.com/pawarjivitesh/OOP-mini-project-Employee-Payroll-System-"><picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-link?username=pawarjivitesh&amp;skin=blueprint-cad&amp;k=flagship&amp;i=1&amp;r=OOP-mini-project-Employee-Payroll-System-&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-link?username=pawarjivitesh&amp;skin=blueprint-cad&amp;k=flagship&amp;i=1&amp;r=OOP-mini-project-Employee-Payroll-System-&amp;mode=light" alt="OOP-mini-project-Employee-Payroll-System-" height="32"></picture></a>
+  <a href="https://github.com/pawarjivitesh?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-link?username=pawarjivitesh&amp;skin=blueprint-cad&amp;k=repos&amp;i=2&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-link?username=pawarjivitesh&amp;skin=blueprint-cad&amp;k=repos&amp;i=2&amp;mode=light" alt="Repositories" height="32"></picture></a>
+</p>
 
-<br/>
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=hourglass&amp;c_title=Deep+Focus&amp;c_subtitle=45M+SPRINT&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=hourglass&amp;c_title=Deep+Focus&amp;c_subtitle=45M+SPRINT&amp;mode=light" alt="Mini Bento Tile" width="24%"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=now-playing&amp;span=2&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=now-playing&amp;span=2&amp;mode=light" alt="Now Playing Deck" width="49%"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=pulse&amp;c_title=Lo-Fi+Synth&amp;c_subtitle=HI-FI+%C2%B7+LIVE&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=pulse&amp;c_title=Lo-Fi+Synth&amp;c_subtitle=HI-FI+%C2%B7+LIVE&amp;mode=light" alt="Mini Bento Tile" width="24%"></picture>
+</p>
 
-<a href="https://github.com/pawarjivitesh">
-  <img src="https://img.shields.io/badge/GitHub-Explore%20my%20work-111827?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-</a>
-<a href="https://www.linkedin.com/in/YOUR_LINKEDIN/">
-  <img src="https://img.shields.io/badge/LinkedIn-Let's%20connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-</a>
-<a href="mailto:YOUR_EMAIL">
-  <img src="https://img.shields.io/badge/Email-Say%20hello-6B7280?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
-</a>
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=hourglass&amp;c_title=Deep+Focus&amp;c_subtitle=45M+SPRINT&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=hourglass&amp;c_title=Deep+Focus&amp;c_subtitle=45M+SPRINT&amp;mode=light" alt="Mini Bento Tile" width="24%"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=now-playing&amp;span=2&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=now-playing&amp;span=2&amp;mode=light" alt="Now Playing Deck" width="49%"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=pulse&amp;c_title=Lo-Fi+Synth&amp;c_subtitle=HI-FI+%C2%B7+LIVE&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=pulse&amp;c_title=Lo-Fi+Synth&amp;c_subtitle=HI-FI+%C2%B7+LIVE&amp;mode=light" alt="Mini Bento Tile" width="24%"></picture>
+</p>
 
-</div>
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=hourglass&amp;c_title=Deep+Focus&amp;c_subtitle=45M+SPRINT&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=hourglass&amp;c_title=Deep+Focus&amp;c_subtitle=45M+SPRINT&amp;mode=light" alt="Mini Bento Tile" width="24%"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=now-playing&amp;span=2&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=now-playing&amp;span=2&amp;mode=light" alt="Now Playing Deck" width="49%"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=pulse&amp;c_title=Lo-Fi+Synth&amp;c_subtitle=HI-FI+%C2%B7+LIVE&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=pulse&amp;c_title=Lo-Fi+Synth&amp;c_subtitle=HI-FI+%C2%B7+LIVE&amp;mode=light" alt="Mini Bento Tile" width="24%"></picture>
+</p>
 
----
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=hourglass&amp;c_title=Deep+Focus&amp;c_subtitle=45M+SPRINT&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=hourglass&amp;c_title=Deep+Focus&amp;c_subtitle=45M+SPRINT&amp;mode=light" alt="Mini Bento Tile" width="24%"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=now-playing&amp;span=2&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=now-playing&amp;span=2&amp;mode=light" alt="Now Playing Deck" width="49%"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=pulse&amp;c_title=Lo-Fi+Synth&amp;c_subtitle=HI-FI+%C2%B7+LIVE&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=pulse&amp;c_title=Lo-Fi+Synth&amp;c_subtitle=HI-FI+%C2%B7+LIVE&amp;mode=light" alt="Mini Bento Tile" width="24%"></picture>
+</p>
 
-<div align="center">
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=hourglass&amp;c_title=Deep+Focus&amp;c_subtitle=45M+SPRINT&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=hourglass&amp;c_title=Deep+Focus&amp;c_subtitle=45M+SPRINT&amp;mode=light" alt="Mini Bento Tile" width="24%"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=now-playing&amp;span=2&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=now-playing&amp;span=2&amp;mode=light" alt="Now Playing Deck" width="49%"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=pulse&amp;c_title=Lo-Fi+Synth&amp;c_subtitle=HI-FI+%C2%B7+LIVE&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=pulse&amp;c_title=Lo-Fi+Synth&amp;c_subtitle=HI-FI+%C2%B7+LIVE&amp;mode=light" alt="Mini Bento Tile" width="24%"></picture>
+</p>
 
-### ✦ Learning, building, and exploring through code.
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=hourglass&amp;c_title=Deep+Focus&amp;c_subtitle=45M+SPRINT&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=hourglass&amp;c_title=Deep+Focus&amp;c_subtitle=45M+SPRINT&amp;mode=light" alt="Mini Bento Tile" width="24%"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=now-playing&amp;span=2&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=now-playing&amp;span=2&amp;mode=light" alt="Now Playing Deck" width="49%"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=pulse&amp;c_title=Lo-Fi+Synth&amp;c_subtitle=HI-FI+%C2%B7+LIVE&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=pulse&amp;c_title=Lo-Fi+Synth&amp;c_subtitle=HI-FI+%C2%B7+LIVE&amp;mode=light" alt="Mini Bento Tile" width="24%"></picture>
+</p>
 
-**Developer · Python · TypeScript**
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=hourglass&amp;c_title=Deep+Focus&amp;c_subtitle=45M+SPRINT&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=hourglass&amp;c_title=Deep+Focus&amp;c_subtitle=45M+SPRINT&amp;mode=light" alt="Mini Bento Tile" width="24%"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=now-playing&amp;span=2&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=now-playing&amp;span=2&amp;mode=light" alt="Now Playing Deck" width="49%"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=pulse&amp;c_title=Lo-Fi+Synth&amp;c_subtitle=HI-FI+%C2%B7+LIVE&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=pulse&amp;c_title=Lo-Fi+Synth&amp;c_subtitle=HI-FI+%C2%B7+LIVE&amp;mode=light" alt="Mini Bento Tile" width="24%"></picture>
+</p>
 
-I enjoy turning ideas into practical software and learning by building projects.
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=hourglass&amp;c_title=Deep+Focus&amp;c_subtitle=45M+SPRINT&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=hourglass&amp;c_title=Deep+Focus&amp;c_subtitle=45M+SPRINT&amp;mode=light" alt="Mini Bento Tile" width="24%"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=now-playing&amp;span=2&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=now-playing&amp;span=2&amp;mode=light" alt="Now Playing Deck" width="49%"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=pulse&amp;c_title=Lo-Fi+Synth&amp;c_subtitle=HI-FI+%C2%B7+LIVE&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=pulse&amp;c_title=Lo-Fi+Synth&amp;c_subtitle=HI-FI+%C2%B7+LIVE&amp;mode=light" alt="Mini Bento Tile" width="24%"></picture>
+</p>
 
-</div>
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=hourglass&amp;c_title=Deep+Focus&amp;c_subtitle=45M+SPRINT&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=hourglass&amp;c_title=Deep+Focus&amp;c_subtitle=45M+SPRINT&amp;mode=light" alt="Mini Bento Tile" width="24%"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=now-playing&amp;span=2&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=now-playing&amp;span=2&amp;mode=light" alt="Now Playing Deck" width="49%"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=pulse&amp;c_title=Lo-Fi+Synth&amp;c_subtitle=HI-FI+%C2%B7+LIVE&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=pulse&amp;c_title=Lo-Fi+Synth&amp;c_subtitle=HI-FI+%C2%B7+LIVE&amp;mode=light" alt="Mini Bento Tile" width="24%"></picture>
+</p>
 
-## ◈ About me
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=hourglass&amp;c_title=Deep+Focus&amp;c_subtitle=45M+SPRINT&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=hourglass&amp;c_title=Deep+Focus&amp;c_subtitle=45M+SPRINT&amp;mode=light" alt="Mini Bento Tile" width="24%"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=now-playing&amp;span=2&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=now-playing&amp;span=2&amp;mode=light" alt="Now Playing Deck" width="49%"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=pulse&amp;c_title=Lo-Fi+Synth&amp;c_subtitle=HI-FI+%C2%B7+LIVE&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=pulse&amp;c_title=Lo-Fi+Synth&amp;c_subtitle=HI-FI+%C2%B7+LIVE&amp;mode=light" alt="Mini Bento Tile" width="24%"></picture>
+</p>
 
-- I enjoy building practical applications and exploring different areas of software development.
-- I work with **Python** and **TypeScript**.
-- I like learning through hands-on projects, experimentation and problem-solving.
-- Currently growing my skills by building and improving real-world applications.
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=pixel-companion&amp;span=2&amp;c_message=Shipping+clean+4-col+Bento+widgets.&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=pixel-companion&amp;span=2&amp;c_message=Shipping+clean+4-col+Bento+widgets.&amp;mode=light" alt="Pixel Companion" width="49%"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=coffee&amp;c_title=Hot+Brew&amp;c_subtitle=CAFFEINE+%C2%B7+92%25&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_scene=coffee&amp;c_title=Hot+Brew&amp;c_subtitle=CAFFEINE+%C2%B7+92%25&amp;mode=light" alt="Mini Bento Tile" width="24%"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_subtitle=LO-FI+%C2%B7+19%C2%B0C&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=mini-tile&amp;span=1&amp;c_subtitle=LO-FI+%C2%B7+19%C2%B0C&amp;mode=light" alt="Mini Bento Tile" width="24%"></picture>
+</p>
 
-## ◈ My toolkit
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=live-weather&amp;span=1&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=live-weather&amp;span=1&amp;mode=light" alt="Live City Weather Window" width="24%"></picture>
+</p>
 
-<div align="center">
-  <img src="toolkit-glass.svg" width="100%" alt="Technology toolkit" />
-  <img src="generated-languages-glass.gif" width="100%" alt="Languages detected from public repositories" />
-</div>
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-head?username=pawarjivitesh&amp;skin=blueprint-cad&amp;n=1&amp;c=1&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-head?username=pawarjivitesh&amp;skin=blueprint-cad&amp;n=1&amp;c=1&amp;mode=light" alt="Selected Repositories" width="100%"></picture>
+</p>
 
-## ◈ All public repositories
+<p>
+  <a href="https://github.com/pawarjivitesh/OOP-mini-project-Employee-Payroll-System-"><picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-card?username=pawarjivitesh&amp;skin=blueprint-cad&amp;i=0&amp;r=OOP-mini-project-Employee-Payroll-System-&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-card?username=pawarjivitesh&amp;skin=blueprint-cad&amp;i=0&amp;r=OOP-mini-project-Employee-Payroll-System-&amp;mode=light" alt="OOP-mini-project-Employee-Payroll-System-" width="49%"></picture></a>
+</p>
 
-<!-- REPOSITORIES_START -->
-<div align="center">
-  <img src="generated-repositories-glass.gif" width="100%" alt="Continuously animated glass tiles for all public repositories" />
-</div>
-<!-- REPOSITORIES_END -->
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=github-stats&amp;span=2&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=github-stats&amp;span=2&amp;mode=light" alt="Live GitHub Stats" width="49%"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=commit-streak&amp;span=2&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=commit-streak&amp;span=2&amp;mode=light" alt="Commit Streak Flame" width="49%"></picture>
+</p>
 
-<!-- REPOSITORY_LINKS_START -->
-- [pawarjivitesh](https://github.com/pawarjivitesh/pawarjivitesh) · `Python`
-- [OOP-mini-project-Employee-Payroll-System-](https://github.com/pawarjivitesh/OOP-mini-project-Employee-Payroll-System-) — A fully functional system to perform operations based on salary system of full time and part time employees.
-- [SCPL-Simulation](https://github.com/pawarjivitesh/SCPL-Simulation) — Mini project for SCPL · `Python`
-- [TR01](https://github.com/pawarjivitesh/TR01)
-<!-- REPOSITORY_LINKS_END -->
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=pixel-companion&amp;span=2&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=pixel-companion&amp;span=2&amp;mode=light" alt="Pixel Companion" width="49%"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=now-playing&amp;span=2&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=now-playing&amp;span=2&amp;mode=light" alt="Now Playing Deck" width="49%"></picture>
+</p>
 
-## ◈ GitHub activity
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=skill-dock&amp;span=4&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=skill-dock&amp;span=4&amp;mode=light" alt="Themed Skill Dock" width="100%"></picture>
+</p>
 
-<div align="center">
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=commit-streak&amp;span=2&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=commit-streak&amp;span=2&amp;mode=light" alt="Commit Streak Flame" width="49%"></picture>
+</p>
 
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=pawarjivitesh&show_icons=true&hide_border=true&bg_color=00000000&title_color=7C9CCB&text_color=7A8494&icon_color=9A8BC7&rank_icon=github" alt="GitHub statistics" />
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=pawarjivitesh&layout=compact&hide_border=true&bg_color=00000000&title_color=7C9CCB&text_color=7A8494" alt="Top languages" />
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-head?username=pawarjivitesh&amp;skin=blueprint-cad&amp;n=2&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-head?username=pawarjivitesh&amp;skin=blueprint-cad&amp;n=2&amp;mode=light" alt="Contribution Activity" width="100%"></picture>
+</p>
 
-</div>
+<p>
+  <a href="https://github.com/pawarjivitesh"><picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-activity?username=pawarjivitesh&amp;skin=blueprint-cad&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-activity?username=pawarjivitesh&amp;skin=blueprint-cad&amp;mode=light" alt="pawarjivitesh's contribution space shooter" width="100%"></picture></a>
+</p>
 
-<div align="center">
-  <img src="https://streak-stats.demolab.com?user=pawarjivitesh&hide_border=true&background=00000000&ring=9A8BC7&fire=7C9CCB&currStreakLabel=7C9CCB&sideLabels=7A8494&dates=9AA3B2" alt="GitHub contribution streak" />
-</div>
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=contrib-skyline&amp;span=4&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=contrib-skyline&amp;span=4&amp;mode=light" alt="3D Contribution Skyline" width="100%"></picture>
+</p>
 
----
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=contribution-snake&amp;span=4&amp;mode=dark"><img src="https://www.gitskins.com/api/section/skin-widget?username=pawarjivitesh&amp;skin=blueprint-cad&amp;w=contribution-snake&amp;span=4&amp;mode=light" alt="Contribution Snake" width="100%"></picture>
+</p>
 
-<div align="center">
-
-**Thanks for stopping by.**  
-*Curiosity in. Useful things out.*
-
-<sub>Repository cards and language tiles are refreshed automatically by GitHub Actions.</sub>
-
-</div>
+<sub>Architectural Blueprint CAD skin · made with <a href="https://www.gitskins.com/readme-generator">GitSkins</a></sub>
