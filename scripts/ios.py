@@ -19,13 +19,60 @@ def line(d,c=gray,w=3):
     return f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"/>'
 
 def tile(name,width,height,body):
+    # Animate only the clipped light, leaving the artwork and text stationary.
+    delay={'profile':0,'queue':-1.6,'physics':-2.4,'tools':-3.2,
+           'calendar':-4.4,'activity':-5.6}[name]
+    radius=round(width*.43)
+    depth=min(150,round(height*.78))
     svg=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}">
+<style>
+@keyframes glide {{
+  0%,100% {{ transform:translateX({round(.07*width)}px) }}
+  50% {{ transform:translateX({round(.93*width)}px) }}
+}}
+.light {{ transform:translateX({round(width*.7)}px); animation:glide 15s ease-in-out {delay}s infinite }}
+.echo {{ animation-delay:{delay-7.5}s }}
+@media (prefers-reduced-motion: reduce) {{ .light {{ animation:none }} .echo {{ transform:translateX({round(width*.3)}px) }} }}
+</style>
 <defs>
+<clipPath id="panel"><rect x="1" y="1" width="{width-2}" height="{height-2}" rx="40"/></clipPath>
+<radialGradient id="mist">
+ <stop stop-color="#c4a0ff" stop-opacity=".27"/>
+ <stop offset=".52" stop-color="#ab86ff" stop-opacity=".12"/>
+ <stop offset="1" stop-color="#8c74ff" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="rose">
+ <stop stop-color="#ff9ac8" stop-opacity=".19"/>
+ <stop offset="1" stop-color="#ff9ac8" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="aqua">
+ <stop stop-color="#78ecde" stop-opacity=".15"/>
+ <stop offset="1" stop-color="#78ecde" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="glint">
+ <stop stop-color="#a9f4fc" stop-opacity="0"/>
+ <stop offset=".32" stop-color="#b3baff" stop-opacity=".68"/>
+ <stop offset=".5" stop-color="#fff"/>
+ <stop offset=".72" stop-color="#ffb3de" stop-opacity=".62"/>
+ <stop offset="1" stop-color="#ffb3de" stop-opacity="0"/>
+</linearGradient>
 <linearGradient id="glass" x2=".25" y2="1"><stop stop-color="#343436"/><stop offset=".55" stop-color="#242426"/><stop offset="1" stop-color="#1b1b1d"/></linearGradient>
 <linearGradient id="edge" x2=".35" y2="1"><stop stop-color="#939395"/><stop offset=".48" stop-color="#464648"/><stop offset="1" stop-color="#38383a"/></linearGradient>
 <linearGradient id="contact" x2="0" y2="1"><stop stop-color="#99999e"/><stop offset="1" stop-color="#55555b"/></linearGradient>
 </defs>
 <rect x="1" y="1" width="{width-2}" height="{height-2}" rx="40" fill="url(#glass)" stroke="url(#edge)" stroke-width="1.6"/>
+<g clip-path="url(#panel)">
+ <g class="light">
+  <ellipse cx="0" cy="-8" rx="{radius}" ry="{depth}" fill="url(#mist)"/>
+  <ellipse cx="{radius//3}" cy="-6" rx="{radius//2}" ry="{depth*.75}" fill="url(#rose)"/>
+  <ellipse cx="{-radius//3}" cy="0" rx="{radius*.65}" ry="{depth*.85}" fill="url(#aqua)"/>
+  <rect x="{-radius}" y="1" width="{radius*2}" height="2.5" fill="url(#glint)"/>
+ </g>
+ <g class="light echo" opacity=".78">
+  <ellipse cx="0" cy="{height+8}" rx="{radius}" ry="{depth*.75}" fill="url(#aqua)"/>
+  <rect x="{-radius}" y="{height-3}" width="{radius*2}" height="2" fill="url(#glint)" opacity=".55"/>
+ </g>
+</g>
 <g font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif">{body}</g></svg>'''
     (root/(name+'.svg')).write_text(svg+'\n',encoding='utf8')
 
