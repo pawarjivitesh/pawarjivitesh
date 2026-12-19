@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 230" width="490" height="230">
+<defs>
+<linearGradient id="glass" x2=".25" y2="1"><stop stop-color="#343436"/><stop offset=".55" stop-color="#242426"/><stop offset="1" stop-color="#1b1b1d"/></linearGradient>
+<linearGradient id="edge" x2=".35" y2="1"><stop stop-color="#939395"/><stop offset=".48" stop-color="#464648"/><stop offset="1" stop-color="#38383a"/></linearGradient>
+<linearGradient id="contact" x2="0" y2="1"><stop stop-color="#99999e"/><stop offset="1" stop-color="#55555b"/></linearGradient>
+</defs>
+<rect x="1" y="1" width="488" height="228" rx="40" fill="url(#glass)" stroke="url(#edge)" stroke-width="1.6"/>
+<g font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif"><path d="M437 52l19-19m-17 0h17v17" fill="none" stroke="#c1c1c6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M34 63Q59 2 91 60" fill="none" stroke="#ffb04b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="78" cy="42" r="8" fill="#ffb04b"/><text x="32" y="111" font-size="37" font-weight="700" fill="#fafafa">Physics Lab</text><text x="32" y="153" font-size="24" font-weight="500" fill="#c1c1c6">Aim a slingshot and preview its</text><text x="32" y="185" font-size="24" font-weight="500" fill="#c1c1c6">trajectory in Python and Pygame.</text></g></svg>

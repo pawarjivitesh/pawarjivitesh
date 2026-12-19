@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 184" width="1000" height="184">
+<defs>
+<linearGradient id="glass" x2=".25" y2="1"><stop stop-color="#343436"/><stop offset=".55" stop-color="#242426"/><stop offset="1" stop-color="#1b1b1d"/></linearGradient>
+<linearGradient id="edge" x2=".35" y2="1"><stop stop-color="#939395"/><stop offset=".48" stop-color="#464648"/><stop offset="1" stop-color="#38383a"/></linearGradient>
+<linearGradient id="contact" x2="0" y2="1"><stop stop-color="#99999e"/><stop offset="1" stop-color="#55555b"/></linearGradient>
+</defs>
+<rect x="1" y="1" width="998" height="182" rx="40" fill="url(#glass)" stroke="url(#edge)" stroke-width="1.6"/>
+<g font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif"><circle cx="93" cy="92" r="58" fill="url(#contact)"/><text x="65" y="108" font-size="45" font-weight="600" fill="#fafafa">JP</text><text x="180" y="74" font-size="46" font-weight="700" fill="#fafafa">Jivitesh Pawar</text><text x="181" y="112" font-size="25" font-weight="500" fill="#c1c1c6">Computer Science &amp; Engineering  ·  NMIET, Pune</text><text x="181" y="147" font-size="23" font-weight="500" fill="#c1c1c6">Programmer and digital artist</text><path d="M948 81l11 11-11 11" fill="none" stroke="#c1c1c6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g></svg>

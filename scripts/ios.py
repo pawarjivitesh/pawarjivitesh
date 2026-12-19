@@ -1,0 +1,89 @@
+"""Generate self-contained GitHub profile widgets. Python 3.10+, no dependencies."""
+import json, os, sys
+from pathlib import Path
+from html import escape
+from urllib.request import Request, urlopen
+from urllib.parse import urlencode
+
+user = 'pawarjivitesh'
+root = Path(__file__).resolve().parents[1] / 'ios'
+root.mkdir(exist_ok=True)
+white,gray,mint,orange,purple='#fafafa','#c1c1c6','#62e6ae','#ffb04b','#c3a6ff'
+
+def label(x,y,size,value,color=white,weight=500):
+    return f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" fill="{color}">{escape(str(value))}</text>'
+
+def line(d,c=gray,w=3):
+    return f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"/>'
+
+def tile(name,width,height,body):
+    svg=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}">
+<defs>
+<linearGradient id="glass" x2=".25" y2="1"><stop stop-color="#343436"/><stop offset=".55" stop-color="#242426"/><stop offset="1" stop-color="#1b1b1d"/></linearGradient>
+<linearGradient id="edge" x2=".35" y2="1"><stop stop-color="#939395"/><stop offset=".48" stop-color="#464648"/><stop offset="1" stop-color="#38383a"/></linearGradient>
+<linearGradient id="contact" x2="0" y2="1"><stop stop-color="#99999e"/><stop offset="1" stop-color="#55555b"/></linearGradient>
+</defs>
+<rect x="1" y="1" width="{width-2}" height="{height-2}" rx="40" fill="url(#glass)" stroke="url(#edge)" stroke-width="1.6"/>
+<g font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif">{body}</g></svg>'''
+    (root/(name+'.svg')).write_text(svg+'\n',encoding='utf8')
+
+def static():
+    tile('profile',1000,184,'<circle cx="93" cy="92" r="58" fill="url(#contact)"/>'+
+         label(65,108,45,'JP',white,600)+label(180,74,46,'Jivitesh Pawar',white,700)+
+         label(181,112,25,'Computer Science & Engineering  ·  NMIET, Pune',gray)+
+         label(181,147,23,'Programmer and digital artist',gray)+line('M948 81l11 11-11 11'))
+    arrow=line('M437 52l19-19m-17 0h17v17',gray,3)
+    tile('queue',490,230,arrow+line('M34 37h10m-10 12h10m-10 12h10M54 37h32M54 49h24M54 61h15',mint,5)+
+         label(32,111,37,'QueueCraft',white,700)+label(32,153,24,'Students take a token and track',gray)+
+         label(32,185,24,'their place in line from a phone.',gray))
+    tile('physics',490,230,arrow+line('M34 63Q59 2 91 60',orange,4)+'<circle cx="78" cy="42" r="8" fill="#ffb04b"/>'+
+         label(32,111,37,'Physics Lab',white,700)+label(32,153,24,'Aim a slingshot and preview its',gray)+
+         label(32,185,24,'trajectory in Python and Pygame.',gray))
+    body=''
+    for i,(name,detail,accent,path) in enumerate([
+        ('Code','C  ·  C++  ·  Python',mint,'M-13 -10l11 10-11 10M3 10h12'),
+        ('Create','Canva  ·  ibis Paint X',orange,'M-13 12l3-10 18-18 8 8-18 18zM-10 2l8 8'),
+        ('AI tools','Claude Code  ·  ChatGPT  ·  Gemini',purple,'M0 -16Q2 -2 15 0Q2 2 0 16Q-2 2 -15 0Q-2 -2 0 -16Z')]):
+        x=[34,307,604][i]
+        body+=f'<g transform="translate({x+22} 46)"><rect x="-22" y="-22" width="44" height="44" rx="13" fill="{accent}" opacity=".14"/>'+line(path,accent)+'</g>'+label(x+58,55,26,name,white,600)+label(x,105,21,detail,gray)
+    tile('tools',1000,135,body)
+
+def get(path,**params):
+    req=Request('https://api.github.com/'+path+'?'+urlencode(params),headers={
+        'Authorization':'Bearer '+os.environ['GITHUB_TOKEN'],'User-Agent':'pawarjivitesh-profile'})
+    with urlopen(req,timeout=20) as f:
+        return json.load(f)
+
+def snapshot():
+    repos=[]
+    page=1
+    while True:
+        batch=get(f'users/{user}/repos',type='owner',per_page=100,page=page)
+        repos.extend(r for r in batch if not r['private'])
+        if len(batch)<100: break
+        page+=1
+    projects=[r for r in repos if r['name']!=user and r['size'] and r['pushed_at']]
+    last=max(projects,key=lambda r:r['pushed_at'],default=None)
+    commits=get('search/commits',q=f'author:{user} is:public -repo:{user}/{user}',sort='committer-date',order='desc',per_page=1)
+    prs=get('search/issues',q=f'author:{user} is:pr is:public',sort='updated',order='desc',per_page=1)
+    if commits['incomplete_results'] or prs['incomplete_results']:
+        raise RuntimeError('Incomplete search. Keeping previous widgets.')
+    c=next(iter(commits['items']),None)
+    p=next(iter(prs['items']),None)
+    return [str(len(repos)), (last['name']+' · '+last['pushed_at'][:16].replace('T',' ')+' UTC') if last else '—',
+            c['repository']['name']+' · '+c['sha'][:7] if c else '—',
+            p['repository_url'].split('/')[-1]+' #'+str(p['number'])+' · '+('merged' if p['pull_request'].get('merged_at') else p['state']) if p else '—']
+
+def activity(values):
+    body=line('M34 48h12l8-17 12 34 9-17h14',mint,4)+label(105,58,30,'Public activity',white,600)
+    for i,(key,value) in enumerate(zip(['Repositories','Latest project push','Latest commit','Pull request'],values)):
+        y=106+i*45
+        if i: body+=line(f'M35 {y-30}H966','#464649',1)
+        if len(value)>43: value=value[:18]+'…'+value[-23:]
+        body+=label(35,y,23,key,gray)+label(316,y,23,value)
+    tile('activity',1000,272,body)
+
+if __name__=='__main__':
+    static()
+    if '--static' not in sys.argv:
+        activity(snapshot())
