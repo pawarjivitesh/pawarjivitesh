@@ -36,42 +36,55 @@ def dashboard():
     for name,(x,y,w,h) in layout.items():
         panels.append(f'<rect x="{x+1}" y="{y+1}" width="{w-2}" height="{h-2}" rx="40"/>')
         content.append(f'<g transform="translate({x} {y})"><!--start-{name}-->{bodies[name]}<!--end-{name}--></g>')
-    # One viewport and one moving layer keep every row on the same timeline.
+    # Different periods keep the ripples from pulsing in unison.
+    pools=[(745,184,480,13,-4),(157,493,426,17,-12),
+           (817,1007,530,19,-8),(245,1250,410,23,-5)]
+    waves=[]
+    for x,y,r,period,delay in pools:
+        waves.append(f'<g transform="translate({x} {y})"><circle class="wave" r="{r}" fill="url(#water)" style="animation-duration:{period}s;animation-delay:{delay}s"/></g>')
     svg=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1331" width="1000" height="1331">
 <style>
-@keyframes glide {{
-  0%,100% {{ transform:translateX(40px) }}
-  50% {{ transform:translateX(960px) }}
+@keyframes bloom {{
+  0% {{ opacity:0; transform:translate(0px,0px) scale(.12) }}
+  18% {{ opacity:.93 }}
+  48% {{ opacity:.82; transform:translate(-35px,24px) scale(.73) }}
+  100% {{ opacity:0; transform:translate(25px,-48px) scale(1.32) }}
 }}
-.light {{ transform:translateX(550px); animation:glide 15s ease-in-out infinite }}
-@media (prefers-reduced-motion: reduce) {{ .light {{ animation:none }} }}
+@keyframes floatGlow {{
+  0%,100% {{ transform:translate(0px,0px) scale(1) }}
+  28% {{ transform:translate(-92px,67px) scale(1.1) }}
+  54% {{ transform:translate(25px,90px) scale(.86) }}
+  82% {{ transform:translate(78px,-43px) scale(1.06) }}
+}}
+.wave {{ transform-origin:0 0; animation:bloom 17s linear infinite }}
+.halo {{ transform-origin:0 0; animation:floatGlow 29s ease-in-out infinite }}
+@media (prefers-reduced-motion:reduce) {{ .halo,.wave {{ animation:none }} .wave {{ opacity:.28 }} }}
 </style>
 <defs>
 <clipPath id="panels">{''.join(panels)}</clipPath>
-<linearGradient id="reflection">
- <stop stop-color="#78ecde" stop-opacity="0"/>
- <stop offset=".28" stop-color="#78ecde" stop-opacity=".115"/>
- <stop offset=".50" stop-color="#c4a0ff" stop-opacity=".23"/>
- <stop offset=".68" stop-color="#ff9ac8" stop-opacity=".15"/>
- <stop offset="1" stop-color="#ff9ac8" stop-opacity="0"/>
-</linearGradient>
-<linearGradient id="glint">
- <stop stop-color="#a9f4fc" stop-opacity="0"/>
- <stop offset=".32" stop-color="#b3baff" stop-opacity=".68"/>
- <stop offset=".5" stop-color="#fff"/>
- <stop offset=".72" stop-color="#ffb3de" stop-opacity=".62"/>
- <stop offset="1" stop-color="#ffb3de" stop-opacity="0"/>
-</linearGradient>
+<radialGradient id="water">
+ <stop stop-color="#77ebd6" stop-opacity=".13"/>
+ <stop offset=".43" stop-color="#8f9dfd" stop-opacity=".055"/>
+ <stop offset=".64" stop-color="#ccaaff" stop-opacity=".20"/>
+ <stop offset=".72" stop-color="#ffd3f2" stop-opacity=".30"/>
+ <stop offset=".75" stop-color="#ffc1e5" stop-opacity=".20"/>
+ <stop offset=".88" stop-color="#e89bc9" stop-opacity=".055"/>
+ <stop offset="1" stop-color="#edbaff" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="pearl">
+ <stop stop-color="#c7acff" stop-opacity=".17"/>
+ <stop offset=".55" stop-color="#85cce1" stop-opacity=".085"/>
+ <stop offset="1" stop-color="#74e9c7" stop-opacity="0"/>
+</radialGradient>
 <linearGradient id="glass" x2=".25" y2="1"><stop stop-color="#343436"/><stop offset=".55" stop-color="#242426"/><stop offset="1" stop-color="#1b1b1d"/></linearGradient>
 <linearGradient id="edge" x2=".35" y2="1"><stop stop-color="#939395"/><stop offset=".48" stop-color="#464648"/><stop offset="1" stop-color="#38383a"/></linearGradient>
 <linearGradient id="contact" x2="0" y2="1"><stop stop-color="#99999e"/><stop offset="1" stop-color="#55555b"/></linearGradient>
 </defs>
 <g fill="url(#glass)" stroke="url(#edge)" stroke-width="1.6">{''.join(panels)}</g>
 <g clip-path="url(#panels)">
- <g class="light">
-  <rect x="-335" width="670" height="1331" fill="url(#reflection)"/>
-  {''.join(f'<rect x="-335" y="{v}" width="670" height="2.4" fill="url(#glint)" opacity=".7"/>' for v in sorted({edge for _,y,_,h in layout.values() for edge in (y+1,y+h-3.4)}))}
- </g>
+ <g transform="translate(555 362)"><ellipse class="halo" rx="540" ry="430" fill="url(#pearl)"/></g>
+ <g transform="translate(385 1030)"><ellipse class="halo" style="animation-delay:-14s" rx="540" ry="520" fill="url(#pearl)"/></g>
+ {''.join(waves)}
 </g>
 <g font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif">{''.join(content)}</g>
 </svg>'''
