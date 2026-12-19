@@ -1,5 +1,6 @@
 """Generate self-contained GitHub profile widgets. Python 3.10+, no dependencies."""
 import json, os, sys
+from datetime import date
 from pathlib import Path
 from html import escape
 from urllib.error import HTTPError
@@ -28,18 +29,25 @@ def tile(name,width,height,body):
 <g font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif">{body}</g></svg>'''
     (root/(name+'.svg')).write_text(svg+'\n',encoding='utf8')
 
+def badge(x,caption,color):
+    width=32+len(caption)*11
+    return (f'<rect x="{x}" y="208" width="{width}" height="36" rx="18" fill="{color}" opacity=".13"/>'+
+            label(x+16,233,19,caption,color,600))
+
 def static():
     tile('profile',1000,184,'<circle cx="93" cy="92" r="58" fill="url(#contact)"/>'+
          label(65,108,45,'JP',white,600)+label(180,74,46,'Jivitesh Pawar',white,700)+
          label(181,112,25,'Computer Science & Engineering  ·  NMIET, Pune',gray)+
-         label(181,147,23,'Programmer and digital artist',gray)+line('M948 81l11 11-11 11'))
+         label(181,147,23,'I write code, draw digital art and edit video.',gray)+line('M948 81l11 11-11 11'))
     arrow=line('M437 52l19-19m-17 0h17v17',gray,3)
-    tile('queue',490,230,arrow+line('M34 37h10m-10 12h10m-10 12h10M54 37h32M54 49h24M54 61h15',mint,5)+
+    tile('queue',490,270,arrow+line('M34 37h10m-10 12h10m-10 12h10M54 37h32M54 49h24M54 61h15',mint,5)+
          label(32,111,37,'QueueCraft',white,700)+label(32,153,24,'Students take a token and track',gray)+
-         label(32,185,24,'their place in line from a phone.',gray))
-    tile('physics',490,230,arrow+line('M34 63Q59 2 91 60',orange,4)+'<circle cx="78" cy="42" r="8" fill="#ffb04b"/>'+
-         label(32,111,37,'Physics Lab',white,700)+label(32,153,24,'Aim a slingshot and preview its',gray)+
-         label(32,185,24,'trajectory in Python and Pygame.',gray))
+         label(32,185,24,'their place in line from a phone.',gray)+
+         badge(32,'Node.js',mint)+badge(154,'Real-time',mint))
+    tile('physics',490,270,arrow+line('M34 63Q59 2 91 60',orange,4)+'<circle cx="78" cy="42" r="8" fill="#ffb04b"/>'+
+         label(32,111,37,'Physics Lab',white,700)+label(32,153,24,'Aim a slingshot and preview the',gray)+
+         label(32,185,24,'flight path before you fire.',gray)+
+         badge(32,'Python',orange)+badge(143,'Pygame',orange)+badge(254,'Pymunk',orange))
     body=''
     for i,(name,detail,accent,path) in enumerate([
         ('Code','C  ·  C++  ·  Python',mint,'M-13 -10l11 10-11 10M3 10h12'),
@@ -96,7 +104,69 @@ def activity(values):
         body+=label(35,y,23,key,gray)+label(316,y,23,value)
     tile('activity',1000,272,body)
 
+def contributions():
+    query = """query($login:String!) {
+      user(login:$login) {
+        contributionsCollection {
+          totalPullRequestContributions
+          contributionCalendar {
+            weeks { contributionDays { date weekday contributionCount } }
+          }
+        }
+      }
+    }"""
+    req=Request('https://api.github.com/graphql',
+                data=json.dumps({'query':query,'variables':{'login':user}}).encode(),
+                headers={'Authorization':'Bearer '+os.environ['GITHUB_TOKEN'],
+                         'Content-Type':'application/json','User-Agent':'pawarjivitesh-profile'})
+    with urlopen(req,timeout=20) as response:
+        result=json.load(response)
+    if result.get('errors'):
+        raise RuntimeError(result['errors'][0]['message'])
+    return result['data']['user']['contributionsCollection']
+
+def calendar(stats):
+    weeks=stats['contributionCalendar']['weeks']
+    days=[day for week in weeks for day in week['contributionDays']]
+    if not days:
+        raise ValueError('No calendar data')
+    colors=['#454549','#215943','#28865c','#36be7c','#79f4b8']
+    body=line('M36 52h9l7-18 11 33 8-15h14',mint,4)+label(102,60,32,'Contributions',white,650)
+    body+=label(804,58,22,'Past 12 months',gray)
+    for y,day in [(134,'Mon'),(168,'Wed'),(202,'Fri')]:
+        body+=label(34,y,16,day,gray)
+    step=880/len(weeks)
+    streak=best=active=total=0
+    for col,week in enumerate(weeks):
+        x=86+col*step
+        for day in week['contributionDays']:
+            d=date.fromisoformat(day['date'])
+            if d.day==1 and col<len(weeks)-2:
+                body+=label(round(x),97,17,d.strftime('%b'),gray)
+            count=day['contributionCount']
+            active+=int(count>0)
+            total+=count
+            streak=streak+1 if count else 0
+            best=max(best,streak)
+            level=sum(count>=threshold for threshold in (1,3,6,10))
+            y=105+day['weekday']*17
+            body+=f'<rect x="{x:.1f}" y="{y}" width="13.5" height="14" rx="3.6" fill="{colors[level]}"><title>{d} · {count}</title></rect>'
+    body+=label(86,251,17,'Less',gray)+label(254,251,17,'More',gray)
+    for i,color in enumerate(colors):
+        body+=f'<rect x="{133+i*23}" y="237" width="15" height="15" rx="4" fill="{color}"/>'
+    body+=line('M35 274H965','#48484a',1)
+    for x,n,title,color in [(36,total,'Contributions',mint),(281,active,'Active days',white),
+                            (510,best,'Best streak (days)',orange),(776,stats['totalPullRequestContributions'],'Pull requests',purple)]:
+        body+=label(x,324,37,f'{n:,}',color,600)+label(x,358,22,title,gray)
+    tile('calendar',1000,390,body)
+
 if __name__=='__main__':
     static()
     if '--static' not in sys.argv:
         activity(snapshot())
+        try:
+            calendar(contributions())
+        except Exception as error:
+            if not (root/'calendar.svg').is_file():
+                raise
+            print('::warning::Keeping the last successful calendar. '+type(error).__name__)
