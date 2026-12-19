@@ -19,8 +19,8 @@ def line(d,c=gray,w=3):
     return f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"/>'
 
 layout={'profile':(0,0,1000,184),'queue':(0,204,490,270),'physics':(510,204,490,270),
-        'tools':(0,494,1000,135),'calendar':(0,649,1000,390),'activity':(0,1059,1000,272)}
-output=root/'aurora.svg'
+        'tools':(0,494,1000,135),'calendar':(0,649,1000,390),'activity':(0,1059,1000,342)}
+output=root/'bloom.svg'
 bodies={}
 
 def tile(name,width,height,body):
@@ -36,66 +36,57 @@ def dashboard():
     for name,(x,y,w,h) in layout.items():
         panels.append(f'<rect x="{x+1}" y="{y+1}" width="{w-2}" height="{h-2}" rx="40"/>')
         content.append(f'<g transform="translate({x} {y})"><!--start-{name}-->{bodies[name]}<!--end-{name}--></g>')
-    # Different periods keep the ripples from pulsing in unison.
-    pools=[(796,196,520,8,-3,'orchid'),(106,480,480,11,-6,'ice'),
-           (913,887,550,9,-2,'ice'),(285,1256,525,13,-7,'orchid')]
-    waves=[]
-    for x,y,r,period,delay,hue in pools:
-        waves.append(f'<g transform="translate({x} {y})"><circle class="wave" r="{r}" fill="url(#{hue})" style="animation-duration:{period}s;animation-delay:{delay}s"/></g>')
-    svg=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1331" width="1000" height="1331">
+    svg=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1401" width="1000" height="1401">
 <style>
-@keyframes bloom {{
-  0% {{ opacity:0; transform:translate(0px,0px) scale(.15) }}
-  18% {{ opacity:1 }}
-  48% {{ opacity:.97; transform:translate(-35px,24px) scale(.73) }}
-  100% {{ opacity:0; transform:translate(25px,-48px) scale(1.32) }}
+@keyframes sky {{
+  0%,100% {{ transform:translate(480px,-70px) }}
+  36% {{ transform:translate(790px,-30px) scale(1.2,.9) }}
+  70% {{ transform:translate(320px,-65px) scale(.88,1.15) }}
 }}
-@keyframes floatGlow {{
-  0%,100% {{ transform:translate(0px,0px) scale(1) }}
-  28% {{ transform:translate(-92px,67px) scale(1.1) }}
-  54% {{ transform:translate(25px,90px) scale(.86) }}
-  82% {{ transform:translate(78px,-43px) scale(1.06) }}
+@keyframes dawn {{
+  0%,100% {{ transform:translate(525px,1424px) }}
+  32% {{ transform:translate(875px,1434px) scale(.89,1.16) }}
+  65% {{ transform:translate(380px,1436px) scale(1.23,.97) }}
+  84% {{ transform:translate(130px,1422px) scale(.94,1.08) }}
 }}
-.wave {{ transform-origin:0 0; animation:bloom 10s linear infinite }}
-.halo {{ transform-origin:0 0; animation:floatGlow 14s ease-in-out infinite }}
-@media (prefers-reduced-motion:reduce) {{ .halo,.wave {{ animation:none }} .wave {{ opacity:.28 }} }}
+@keyframes tint {{ 0%,100% {{ opacity:.1 }} 48% {{ opacity:.95 }} }}
+.sky {{ animation:sky 18s ease-in-out infinite;transform:translate(480px,-70px) }}
+.dawn {{ animation:dawn 18s ease-in-out infinite;transform:translate(525px,1424px) }}
+.tint {{ animation:tint 13s ease-in-out infinite;opacity:.4 }}
+@media (prefers-reduced-motion:reduce) {{ .sky,.dawn,.tint {{ animation:none }} }}
 </style>
 <defs>
 <clipPath id="panels">{''.join(panels)}</clipPath>
-<radialGradient id="orchid">
- <stop stop-color="#ff2687" stop-opacity=".24"/>
- <stop offset=".42" stop-color="#a22aff" stop-opacity=".14"/>
- <stop offset=".61" stop-color="#8543ff" stop-opacity=".42"/>
- <stop offset=".69" stop-color="#fa3add" stop-opacity=".56"/>
- <stop offset=".72" stop-color="#ff92dd" stop-opacity=".61"/>
- <stop offset=".74" stop-color="#ff4896" stop-opacity=".40"/>
- <stop offset=".88" stop-color="#a438ff" stop-opacity=".10"/>
- <stop offset="1" stop-color="#9120ff" stop-opacity="0"/>
-</radialGradient>
-<radialGradient id="ice">
- <stop stop-color="#00eaca" stop-opacity=".21"/>
- <stop offset=".44" stop-color="#06b3ff" stop-opacity=".09"/>
- <stop offset=".62" stop-color="#1878ed" stop-opacity=".34"/>
- <stop offset=".70" stop-color="#1beaff" stop-opacity=".46"/>
- <stop offset=".72" stop-color="#81ffef" stop-opacity=".55"/>
- <stop offset=".75" stop-color="#468dff" stop-opacity=".36"/>
- <stop offset=".91" stop-color="#702aff" stop-opacity=".09"/>
- <stop offset="1" stop-color="#702aff" stop-opacity="0"/>
-</radialGradient>
-<radialGradient id="pearl">
- <stop stop-color="#a052ff" stop-opacity=".27"/>
- <stop offset=".52" stop-color="#7e36ff" stop-opacity=".16"/>
- <stop offset="1" stop-color="#861cff" stop-opacity="0"/>
-</radialGradient>
-<linearGradient id="glass" x2=".25" y2="1"><stop stop-color="#25232c"/><stop offset=".55" stop-color="#18181f"/><stop offset="1" stop-color="#101015"/></linearGradient>
+<radialGradient id="blue"><stop offset="0" stop-color="#00c9ff" stop-opacity="1"/><stop offset="0.25" stop-color="#0074ee" stop-opacity="0.85"/><stop offset="0.56" stop-color="#173af8" stop-opacity="0.43"/><stop offset="1" stop-color="#1124b1" stop-opacity="0"/></radialGradient>
+<radialGradient id="violet"><stop offset="0" stop-color="#de25ff" stop-opacity="1"/><stop offset="0.34" stop-color="#8114ff" stop-opacity="0.82"/><stop offset="0.72" stop-color="#6412ca" stop-opacity="0.32"/><stop offset="1" stop-color="#361371" stop-opacity="0"/></radialGradient>
+<radialGradient id="blush"><stop offset="0" stop-color="#fffef5" stop-opacity="1"/><stop offset="0.13" stop-color="#fff5ef" stop-opacity="1"/><stop offset="0.22" stop-color="#ffb3cb" stop-opacity="1"/><stop offset="0.36" stop-color="#ff4ca8" stop-opacity="0.82"/><stop offset="0.57" stop-color="#ae2df8" stop-opacity="0.58"/><stop offset="0.78" stop-color="#6114de" stop-opacity="0.23"/><stop offset="1" stop-color="#4611ac" stop-opacity="0"/></radialGradient>
+<linearGradient id="glass" x2=".25" y2="1"><stop stop-color="#101832"/><stop offset=".55" stop-color="#0a1123"/><stop offset="1" stop-color="#0b081b"/></linearGradient>
 <linearGradient id="edge" x2=".35" y2="1"><stop stop-color="#939395"/><stop offset=".48" stop-color="#464648"/><stop offset="1" stop-color="#38383a"/></linearGradient>
 <linearGradient id="contact" x2="0" y2="1"><stop stop-color="#99999e"/><stop offset="1" stop-color="#55555b"/></linearGradient>
+<linearGradient id="shade" x2="0" y2="1">
+ <stop stop-color="#030413" stop-opacity=".13"/><stop offset=".1" stop-color="#030413" stop-opacity=".32"/>
+ <stop offset=".7" stop-color="#030413" stop-opacity=".15"/><stop offset=".93" stop-color="#030413" stop-opacity=".41"/>
+ <stop offset="1" stop-color="#030413" stop-opacity="0"/>
+</linearGradient>
 </defs>
 <g fill="url(#glass)" stroke="url(#edge)" stroke-width="1.6">{''.join(panels)}</g>
 <g clip-path="url(#panels)">
- <g transform="translate(555 362)"><ellipse class="halo" rx="540" ry="430" fill="url(#pearl)"/></g>
- <g transform="translate(385 1030)"><ellipse class="halo" style="animation-delay:-7s" rx="540" ry="520" fill="url(#pearl)"/></g>
- {''.join(waves)}
+ <g class="sky">
+  <ellipse rx="660" ry="480" fill="url(#blue)"/>
+  <ellipse class="tint" rx="735" ry="520" fill="url(#violet)"/>
+  <ellipse cx="560" cy="250" rx="400" ry="560" fill="url(#violet)" opacity=".72"/>
+ </g>
+ <ellipse cx="-100" cy="610" rx="510" ry="570" fill="url(#blue)" opacity=".53"/>
+ <g class="tint">
+  <ellipse cx="-60" cy="514" rx="490" ry="456" fill="url(#violet)"/>
+  <ellipse cx="1070" cy="720" rx="580" ry="620" fill="url(#blue)" opacity=".63"/>
+ </g>
+ <g class="dawn">
+  <ellipse rx="850" ry="430" fill="url(#blush)"/>
+  <ellipse class="tint" rx="970" ry="580" fill="url(#violet)"/>
+  <ellipse rx="620" ry="305" fill="url(#blush)"/>
+ </g>
+ <rect width="1000" height="1401" fill="url(#shade)"/>
 </g>
 <g font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif">{''.join(content)}</g>
 </svg>'''
@@ -173,7 +164,7 @@ def activity(values):
         if i: body+=line(f'M35 {y-30}H966','#464649',1)
         if len(value)>43: value=value[:18]+'…'+value[-23:]
         body+=label(35,y,23,key,gray)+label(316,y,23,value)
-    tile('activity',1000,272,body)
+    tile('activity',1000,342,body)
 
 def contributions():
     query = """query($login:String!) {
