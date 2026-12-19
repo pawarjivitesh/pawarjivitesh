@@ -20,7 +20,7 @@ def line(d,c=gray,w=3):
 
 layout={'profile':(0,0,1000,184),'queue':(0,204,490,270),'physics':(510,204,490,270),
         'tools':(0,494,1000,135),'calendar':(0,649,1000,390),'activity':(0,1059,1000,342)}
-output=root/'carbon.svg'
+output=root/'obsidian.svg'
 bodies={}
 
 def tile(name,width,height,body):
@@ -57,9 +57,9 @@ def dashboard():
 </style>
 <defs>
 <clipPath id="canvas"><rect x="-20" y="-20" width="1040" height="1441" rx="56"/></clipPath>
-<radialGradient id="charcoal"><stop offset="0" stop-color="#0d1117" stop-opacity="1"/><stop offset="0.25" stop-color="#0d1117" stop-opacity="0.85"/><stop offset="0.56" stop-color="#090c10" stop-opacity="0.43"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient>
-<radialGradient id="slate"><stop offset="0" stop-color="#0d1117" stop-opacity="1"/><stop offset="0.34" stop-color="#07090c" stop-opacity="0.82"/><stop offset="0.72" stop-color="#040507" stop-opacity="0.32"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient>
-<radialGradient id="carbon"><stop offset="0" stop-color="#0d1117" stop-opacity="1"/><stop offset="0.13" stop-color="#0d1117" stop-opacity="1"/><stop offset="0.22" stop-color="#0d1117" stop-opacity="1"/><stop offset="0.36" stop-color="#0a0d12" stop-opacity="0.82"/><stop offset="0.57" stop-color="#07090c" stop-opacity="0.58"/><stop offset="0.78" stop-color="#040506" stop-opacity="0.23"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient>
+<radialGradient id="charcoal"><stop offset="0" stop-color="#99a3b0" stop-opacity="1"/><stop offset="0.25" stop-color="#646f7e" stop-opacity="0.85"/><stop offset="0.56" stop-color="#303947" stop-opacity="0.43"/><stop offset="1" stop-color="#0d1117" stop-opacity="0"/></radialGradient>
+<radialGradient id="slate"><stop offset="0" stop-color="#565e69" stop-opacity="1"/><stop offset="0.34" stop-color="#343c48" stop-opacity="0.82"/><stop offset="0.72" stop-color="#0d1117" stop-opacity="0.32"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient>
+<radialGradient id="carbon"><stop offset="0" stop-color="#f1f3f6" stop-opacity="1"/><stop offset="0.13" stop-color="#c4cbd4" stop-opacity="1"/><stop offset="0.22" stop-color="#8893a2" stop-opacity="1"/><stop offset="0.36" stop-color="#525e70" stop-opacity="0.82"/><stop offset="0.57" stop-color="#293341" stop-opacity="0.58"/><stop offset="0.78" stop-color="#0d1117" stop-opacity="0.23"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient>
 <linearGradient id="glass" x2=".32" y2="1">
  <stop stop-color="#f5f6f8" stop-opacity=".11"/><stop offset=".35" stop-color="#dce0e5" stop-opacity=".045"/>
  <stop offset="1" stop-color="#000000" stop-opacity=".24"/>
