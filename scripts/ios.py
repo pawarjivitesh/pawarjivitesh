@@ -10,7 +10,7 @@ from urllib.parse import urlencode
 user = 'pawarjivitesh'
 root = Path(__file__).resolve().parents[1] / 'ios'
 root.mkdir(exist_ok=True)
-white,gray,mint,orange,purple='#fafafa','#e9e2e3','#62e6ae','#ffb04b','#c3a6ff'
+white,gray,mint,orange,purple='#fafafa','#e1e9ec','#62e6ae','#ffb04b','#c3a6ff'
 
 def label(x,y,size,value,color=white,weight=500):
     return f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" fill="{color}">{escape(str(value))}</text>'
@@ -20,7 +20,7 @@ def line(d,c=gray,w=3):
 
 layout={'profile':(0,0,1000,184),'queue':(0,204,490,270),'physics':(510,204,490,270),
         'tools':(0,494,1000,135),'calendar':(0,649,1000,390),'activity':(0,1059,1000,342)}
-output=root/'crimson.svg'
+output=root/'graphite.svg'
 bodies={}
 
 def tile(name,width,height,body):
@@ -57,16 +57,16 @@ def dashboard():
 </style>
 <defs>
 <clipPath id="canvas"><rect x="-20" y="-20" width="1040" height="1441" rx="56"/></clipPath>
-<radialGradient id="ruby"><stop offset="0" stop-color="#d40936" stop-opacity="1"/><stop offset="0.25" stop-color="#95001f" stop-opacity="0.85"/><stop offset="0.56" stop-color="#610014" stop-opacity="0.43"/><stop offset="1" stop-color="#210005" stop-opacity="0"/></radialGradient>
-<radialGradient id="wine"><stop offset="0" stop-color="#8f0027" stop-opacity="1"/><stop offset="0.34" stop-color="#620017" stop-opacity="0.82"/><stop offset="0.72" stop-color="#48000e" stop-opacity="0.32"/><stop offset="1" stop-color="#170003" stop-opacity="0"/></radialGradient>
-<radialGradient id="cherry"><stop offset="0" stop-color="#f51b40" stop-opacity="1"/><stop offset="0.13" stop-color="#d6062d" stop-opacity="1"/><stop offset="0.22" stop-color="#ad0023" stop-opacity="1"/><stop offset="0.36" stop-color="#82001b" stop-opacity="0.82"/><stop offset="0.57" stop-color="#5c0011" stop-opacity="0.58"/><stop offset="0.78" stop-color="#350009" stop-opacity="0.23"/><stop offset="1" stop-color="#160003" stop-opacity="0"/></radialGradient>
+<radialGradient id="teal"><stop offset="0" stop-color="#00adc4" stop-opacity="1"/><stop offset="0.25" stop-color="#007686" stop-opacity="0.85"/><stop offset="0.56" stop-color="#154453" stop-opacity="0.43"/><stop offset="1" stop-color="#10181c" stop-opacity="0"/></radialGradient>
+<radialGradient id="slate"><stop offset="0" stop-color="#49808b" stop-opacity="1"/><stop offset="0.34" stop-color="#28444e" stop-opacity="0.82"/><stop offset="0.72" stop-color="#20323a" stop-opacity="0.32"/><stop offset="1" stop-color="#101315" stop-opacity="0"/></radialGradient>
+<radialGradient id="cyan"><stop offset="0" stop-color="#69f5ff" stop-opacity="1"/><stop offset="0.13" stop-color="#14d4e8" stop-opacity="1"/><stop offset="0.22" stop-color="#0099ae" stop-opacity="1"/><stop offset="0.36" stop-color="#00697b" stop-opacity="0.82"/><stop offset="0.57" stop-color="#14414b" stop-opacity="0.58"/><stop offset="0.78" stop-color="#17262b" stop-opacity="0.23"/><stop offset="1" stop-color="#07090b" stop-opacity="0"/></radialGradient>
 <linearGradient id="glass" x2=".32" y2="1">
- <stop stop-color="#fff1f4" stop-opacity=".11"/><stop offset=".35" stop-color="#ffdeea" stop-opacity=".045"/>
- <stop offset="1" stop-color="#120008" stop-opacity=".24"/>
+ <stop stop-color="#f2fcff" stop-opacity=".11"/><stop offset=".35" stop-color="#dceaf1" stop-opacity=".045"/>
+ <stop offset="1" stop-color="#060e13" stop-opacity=".24"/>
 </linearGradient>
 <linearGradient id="edge" x2=".35" y2="1">
- <stop stop-color="#fff2f4" stop-opacity=".58"/><stop offset=".48" stop-color="#ffc1d0" stop-opacity=".18"/>
- <stop offset="1" stop-color="#ffd8da" stop-opacity=".28"/>
+ <stop stop-color="#effeff" stop-opacity=".58"/><stop offset=".48" stop-color="#c0e0eb" stop-opacity=".18"/>
+ <stop offset="1" stop-color="#d7f6fe" stop-opacity=".28"/>
 </linearGradient>
 <linearGradient id="contact" x2="0" y2="1"><stop stop-color="#99999e"/><stop offset="1" stop-color="#55555b"/></linearGradient>
 <linearGradient id="shade" x2="0" y2="1">
@@ -76,22 +76,22 @@ def dashboard():
 </linearGradient>
 </defs>
 <g clip-path="url(#canvas)">
- <rect x="-20" y="-20" width="1040" height="1441" fill="#080103"/>
- <ellipse cx="540" cy="610" rx="600" ry="700" fill="url(#wine)" opacity=".28"/>
+ <rect x="-20" y="-20" width="1040" height="1441" fill="#090c0e"/>
+ <ellipse cx="540" cy="610" rx="600" ry="700" fill="url(#slate)" opacity=".28"/>
  <g class="sky">
-  <ellipse rx="660" ry="480" fill="url(#ruby)"/>
-  <ellipse class="tint" rx="735" ry="520" fill="url(#wine)"/>
-  <ellipse cx="560" cy="250" rx="400" ry="560" fill="url(#wine)" opacity=".72"/>
+  <ellipse rx="660" ry="480" fill="url(#teal)"/>
+  <ellipse class="tint" rx="735" ry="520" fill="url(#slate)"/>
+  <ellipse cx="560" cy="250" rx="400" ry="560" fill="url(#slate)" opacity=".72"/>
  </g>
- <ellipse cx="-100" cy="610" rx="510" ry="570" fill="url(#ruby)" opacity=".53"/>
+ <ellipse cx="-100" cy="610" rx="510" ry="570" fill="url(#teal)" opacity=".53"/>
  <g class="tint">
-  <ellipse cx="-60" cy="514" rx="490" ry="456" fill="url(#wine)"/>
-  <ellipse cx="1070" cy="720" rx="580" ry="620" fill="url(#ruby)" opacity=".63"/>
+  <ellipse cx="-60" cy="514" rx="490" ry="456" fill="url(#slate)"/>
+  <ellipse cx="1070" cy="720" rx="580" ry="620" fill="url(#teal)" opacity=".63"/>
  </g>
  <g class="dawn">
-  <ellipse rx="850" ry="430" fill="url(#cherry)"/>
-  <ellipse class="tint" rx="970" ry="580" fill="url(#wine)"/>
-  <ellipse rx="620" ry="305" fill="url(#cherry)"/>
+  <ellipse rx="850" ry="430" fill="url(#cyan)"/>
+  <ellipse class="tint" rx="970" ry="580" fill="url(#slate)"/>
+  <ellipse rx="620" ry="305" fill="url(#cyan)"/>
  </g>
  <rect x="-20" y="-20" width="1040" height="1441" fill="url(#shade)"/>
  <g fill="url(#glass)" stroke="url(#edge)" stroke-width="1.7">{''.join(panels)}</g>
