@@ -1,5 +1,5 @@
 """Generate self-contained GitHub profile widgets. Python 3.10+, no dependencies."""
-import json, os, sys
+import json, os, sys, time
 from datetime import date
 from pathlib import Path
 from html import escape
@@ -160,13 +160,23 @@ def calendar(stats):
         body+=label(x,324,37,f'{n:,}',color,600)+label(x,358,22,title,gray)
     tile('calendar',1000,390,body)
 
+def refresh(name, fetch, render):
+    for attempt in range(3):
+        try:
+            data=fetch()
+            break
+        except (OSError, RuntimeError, ValueError) as error:
+            if attempt<2:
+                time.sleep(3 * (attempt+1))
+                continue
+            if not (root/(name+'.svg')).is_file():
+                raise
+            print(f'::warning::Keeping previous {name} after three attempts ({type(error).__name__}).')
+            return
+    render(data)
+
 if __name__=='__main__':
     static()
     if '--static' not in sys.argv:
-        activity(snapshot())
-        try:
-            calendar(contributions())
-        except Exception as error:
-            if not (root/'calendar.svg').is_file():
-                raise
-            print('::warning::Keeping the last successful calendar. '+type(error).__name__)
+        refresh('activity', snapshot, activity)
+        refresh('calendar', contributions, calendar)
