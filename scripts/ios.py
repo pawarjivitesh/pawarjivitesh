@@ -10,7 +10,7 @@ from urllib.parse import urlencode
 user = 'pawarjivitesh'
 root = Path(__file__).resolve().parents[1] / 'ios'
 root.mkdir(exist_ok=True)
-white,gray,mint,orange,purple='#fafafa','#e1dee9','#62e6ae','#ffb04b','#c3a6ff'
+white,gray,mint,orange,purple='#fafafa','#e9e2e3','#62e6ae','#ffb04b','#c3a6ff'
 
 def label(x,y,size,value,color=white,weight=500):
     return f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" fill="{color}">{escape(str(value))}</text>'
@@ -20,7 +20,7 @@ def line(d,c=gray,w=3):
 
 layout={'profile':(0,0,1000,184),'queue':(0,204,490,270),'physics':(510,204,490,270),
         'tools':(0,494,1000,135),'calendar':(0,649,1000,390),'activity':(0,1059,1000,342)}
-output=root/'bloom.svg'
+output=root/'cherry.svg'
 bodies={}
 
 def tile(name,width,height,body):
@@ -50,41 +50,41 @@ def dashboard():
   84% {{ transform:translate(130px,1422px) scale(.94,1.08) }}
 }}
 @keyframes tint {{ 0%,100% {{ opacity:.1 }} 48% {{ opacity:.95 }} }}
-.sky {{ animation:sky 18s ease-in-out infinite;transform:translate(480px,-70px) }}
-.dawn {{ animation:dawn 18s ease-in-out infinite;transform:translate(525px,1424px) }}
-.tint {{ animation:tint 13s ease-in-out infinite;opacity:.4 }}
+.sky {{ animation:sky 14s ease-in-out infinite;transform:translate(480px,-70px) }}
+.dawn {{ animation:dawn 14s ease-in-out infinite;transform:translate(525px,1424px) }}
+.tint {{ animation:tint 10s ease-in-out infinite;opacity:.4 }}
 @media (prefers-reduced-motion:reduce) {{ .sky,.dawn,.tint {{ animation:none }} }}
 </style>
 <defs>
 <clipPath id="panels">{''.join(panels)}</clipPath>
-<radialGradient id="blue"><stop offset="0" stop-color="#00c9ff" stop-opacity="1"/><stop offset="0.25" stop-color="#0074ee" stop-opacity="0.85"/><stop offset="0.56" stop-color="#173af8" stop-opacity="0.43"/><stop offset="1" stop-color="#1124b1" stop-opacity="0"/></radialGradient>
-<radialGradient id="violet"><stop offset="0" stop-color="#de25ff" stop-opacity="1"/><stop offset="0.34" stop-color="#8114ff" stop-opacity="0.82"/><stop offset="0.72" stop-color="#6412ca" stop-opacity="0.32"/><stop offset="1" stop-color="#361371" stop-opacity="0"/></radialGradient>
-<radialGradient id="blush"><stop offset="0" stop-color="#fffef5" stop-opacity="1"/><stop offset="0.13" stop-color="#fff5ef" stop-opacity="1"/><stop offset="0.22" stop-color="#ffb3cb" stop-opacity="1"/><stop offset="0.36" stop-color="#ff4ca8" stop-opacity="0.82"/><stop offset="0.57" stop-color="#ae2df8" stop-opacity="0.58"/><stop offset="0.78" stop-color="#6114de" stop-opacity="0.23"/><stop offset="1" stop-color="#4611ac" stop-opacity="0"/></radialGradient>
-<linearGradient id="glass" x2=".25" y2="1"><stop stop-color="#101832"/><stop offset=".55" stop-color="#0a1123"/><stop offset="1" stop-color="#0b081b"/></linearGradient>
-<linearGradient id="edge" x2=".35" y2="1"><stop stop-color="#939395"/><stop offset=".48" stop-color="#464648"/><stop offset="1" stop-color="#38383a"/></linearGradient>
+<radialGradient id="ruby"><stop offset="0" stop-color="#d40936" stop-opacity="1"/><stop offset="0.25" stop-color="#95001f" stop-opacity="0.85"/><stop offset="0.56" stop-color="#610014" stop-opacity="0.43"/><stop offset="1" stop-color="#210005" stop-opacity="0"/></radialGradient>
+<radialGradient id="wine"><stop offset="0" stop-color="#8f0027" stop-opacity="1"/><stop offset="0.34" stop-color="#620017" stop-opacity="0.82"/><stop offset="0.72" stop-color="#48000e" stop-opacity="0.32"/><stop offset="1" stop-color="#170003" stop-opacity="0"/></radialGradient>
+<radialGradient id="cherry"><stop offset="0" stop-color="#f51b40" stop-opacity="1"/><stop offset="0.13" stop-color="#d6062d" stop-opacity="1"/><stop offset="0.22" stop-color="#ad0023" stop-opacity="1"/><stop offset="0.36" stop-color="#82001b" stop-opacity="0.82"/><stop offset="0.57" stop-color="#5c0011" stop-opacity="0.58"/><stop offset="0.78" stop-color="#350009" stop-opacity="0.23"/><stop offset="1" stop-color="#160003" stop-opacity="0"/></radialGradient>
+<linearGradient id="glass" x2=".25" y2="1"><stop stop-color="#10090a"/><stop offset=".55" stop-color="#080506"/><stop offset="1" stop-color="#000000"/></linearGradient>
+<linearGradient id="edge" x2=".35" y2="1"><stop stop-color="#936c72"/><stop offset=".48" stop-color="#493237"/><stop offset="1" stop-color="#36262a"/></linearGradient>
 <linearGradient id="contact" x2="0" y2="1"><stop stop-color="#99999e"/><stop offset="1" stop-color="#55555b"/></linearGradient>
 <linearGradient id="shade" x2="0" y2="1">
- <stop stop-color="#030413" stop-opacity=".13"/><stop offset=".1" stop-color="#030413" stop-opacity=".32"/>
- <stop offset=".7" stop-color="#030413" stop-opacity=".15"/><stop offset=".93" stop-color="#030413" stop-opacity=".41"/>
- <stop offset="1" stop-color="#030413" stop-opacity="0"/>
+ <stop stop-color="#000000" stop-opacity=".13"/><stop offset=".1" stop-color="#000000" stop-opacity=".32"/>
+ <stop offset=".7" stop-color="#000000" stop-opacity=".15"/><stop offset=".93" stop-color="#000000" stop-opacity=".41"/>
+ <stop offset="1" stop-color="#000000" stop-opacity="0"/>
 </linearGradient>
 </defs>
 <g fill="url(#glass)" stroke="url(#edge)" stroke-width="1.6">{''.join(panels)}</g>
 <g clip-path="url(#panels)">
  <g class="sky">
-  <ellipse rx="660" ry="480" fill="url(#blue)"/>
-  <ellipse class="tint" rx="735" ry="520" fill="url(#violet)"/>
-  <ellipse cx="560" cy="250" rx="400" ry="560" fill="url(#violet)" opacity=".72"/>
+  <ellipse rx="660" ry="480" fill="url(#ruby)"/>
+  <ellipse class="tint" rx="735" ry="520" fill="url(#wine)"/>
+  <ellipse cx="560" cy="250" rx="400" ry="560" fill="url(#wine)" opacity=".72"/>
  </g>
- <ellipse cx="-100" cy="610" rx="510" ry="570" fill="url(#blue)" opacity=".53"/>
+ <ellipse cx="-100" cy="610" rx="510" ry="570" fill="url(#ruby)" opacity=".53"/>
  <g class="tint">
-  <ellipse cx="-60" cy="514" rx="490" ry="456" fill="url(#violet)"/>
-  <ellipse cx="1070" cy="720" rx="580" ry="620" fill="url(#blue)" opacity=".63"/>
+  <ellipse cx="-60" cy="514" rx="490" ry="456" fill="url(#wine)"/>
+  <ellipse cx="1070" cy="720" rx="580" ry="620" fill="url(#ruby)" opacity=".63"/>
  </g>
  <g class="dawn">
-  <ellipse rx="850" ry="430" fill="url(#blush)"/>
-  <ellipse class="tint" rx="970" ry="580" fill="url(#violet)"/>
-  <ellipse rx="620" ry="305" fill="url(#blush)"/>
+  <ellipse rx="850" ry="430" fill="url(#cherry)"/>
+  <ellipse class="tint" rx="970" ry="580" fill="url(#wine)"/>
+  <ellipse rx="620" ry="305" fill="url(#cherry)"/>
  </g>
  <rect width="1000" height="1401" fill="url(#shade)"/>
 </g>
