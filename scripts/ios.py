@@ -18,37 +18,43 @@ def label(x,y,size,value,color=white,weight=500):
 def line(d,c=gray,w=3):
     return f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"/>'
 
+layout={'profile':(0,0,1000,184),'queue':(0,204,490,270),'physics':(510,204,490,270),
+        'tools':(0,494,1000,135),'calendar':(0,649,1000,390),'activity':(0,1059,1000,272)}
+output=root/'dashboard.svg'
+bodies={}
+
 def tile(name,width,height,body):
-    # Animate only the clipped light, leaving the artwork and text stationary.
-    delay={'profile':0,'queue':-1.6,'physics':-2.4,'tools':-3.2,
-           'calendar':-4.4,'activity':-5.6}[name]
-    radius=round(width*.43)
-    depth=min(150,round(height*.78))
-    svg=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}">
+    assert layout[name][2:]==(width,height)
+    bodies[name]=body
+
+def previous(name):
+    svg=output.read_text(encoding='utf8')
+    bodies[name]=svg.split(f'<!--start-{name}-->',1)[1].split(f'<!--end-{name}-->',1)[0]
+
+def dashboard():
+    panels,content=[],[]
+    for name,(x,y,w,h) in layout.items():
+        panels.append(f'<rect x="{x+1}" y="{y+1}" width="{w-2}" height="{h-2}" rx="40"/>')
+        content.append(f'<g transform="translate({x} {y})"><!--start-{name}-->{bodies[name]}<!--end-{name}--></g>')
+    # One viewport and one moving layer keep every row on the same timeline.
+    svg=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1331" width="1000" height="1331">
 <style>
 @keyframes glide {{
-  0%,100% {{ transform:translateX({round(.07*width)}px) }}
-  50% {{ transform:translateX({round(.93*width)}px) }}
+  0%,100% {{ transform:translateX(40px) }}
+  50% {{ transform:translateX(960px) }}
 }}
-.light {{ transform:translateX({round(width*.7)}px); animation:glide 15s ease-in-out {delay}s infinite }}
-.echo {{ animation-delay:{delay-7.5}s }}
-@media (prefers-reduced-motion: reduce) {{ .light {{ animation:none }} .echo {{ transform:translateX({round(width*.3)}px) }} }}
+.light {{ transform:translateX(550px); animation:glide 15s ease-in-out infinite }}
+@media (prefers-reduced-motion: reduce) {{ .light {{ animation:none }} }}
 </style>
 <defs>
-<clipPath id="panel"><rect x="1" y="1" width="{width-2}" height="{height-2}" rx="40"/></clipPath>
-<radialGradient id="mist">
- <stop stop-color="#c4a0ff" stop-opacity=".27"/>
- <stop offset=".52" stop-color="#ab86ff" stop-opacity=".12"/>
- <stop offset="1" stop-color="#8c74ff" stop-opacity="0"/>
-</radialGradient>
-<radialGradient id="rose">
- <stop stop-color="#ff9ac8" stop-opacity=".19"/>
+<clipPath id="panels">{''.join(panels)}</clipPath>
+<linearGradient id="reflection">
+ <stop stop-color="#78ecde" stop-opacity="0"/>
+ <stop offset=".28" stop-color="#78ecde" stop-opacity=".115"/>
+ <stop offset=".50" stop-color="#c4a0ff" stop-opacity=".23"/>
+ <stop offset=".68" stop-color="#ff9ac8" stop-opacity=".15"/>
  <stop offset="1" stop-color="#ff9ac8" stop-opacity="0"/>
-</radialGradient>
-<radialGradient id="aqua">
- <stop stop-color="#78ecde" stop-opacity=".15"/>
- <stop offset="1" stop-color="#78ecde" stop-opacity="0"/>
-</radialGradient>
+</linearGradient>
 <linearGradient id="glint">
  <stop stop-color="#a9f4fc" stop-opacity="0"/>
  <stop offset=".32" stop-color="#b3baff" stop-opacity=".68"/>
@@ -60,21 +66,16 @@ def tile(name,width,height,body):
 <linearGradient id="edge" x2=".35" y2="1"><stop stop-color="#939395"/><stop offset=".48" stop-color="#464648"/><stop offset="1" stop-color="#38383a"/></linearGradient>
 <linearGradient id="contact" x2="0" y2="1"><stop stop-color="#99999e"/><stop offset="1" stop-color="#55555b"/></linearGradient>
 </defs>
-<rect x="1" y="1" width="{width-2}" height="{height-2}" rx="40" fill="url(#glass)" stroke="url(#edge)" stroke-width="1.6"/>
-<g clip-path="url(#panel)">
+<g fill="url(#glass)" stroke="url(#edge)" stroke-width="1.6">{''.join(panels)}</g>
+<g clip-path="url(#panels)">
  <g class="light">
-  <ellipse cx="0" cy="-8" rx="{radius}" ry="{depth}" fill="url(#mist)"/>
-  <ellipse cx="{radius//3}" cy="-6" rx="{radius//2}" ry="{depth*.75}" fill="url(#rose)"/>
-  <ellipse cx="{-radius//3}" cy="0" rx="{radius*.65}" ry="{depth*.85}" fill="url(#aqua)"/>
-  <rect x="{-radius}" y="1" width="{radius*2}" height="2.5" fill="url(#glint)"/>
- </g>
- <g class="light echo" opacity=".78">
-  <ellipse cx="0" cy="{height+8}" rx="{radius}" ry="{depth*.75}" fill="url(#aqua)"/>
-  <rect x="{-radius}" y="{height-3}" width="{radius*2}" height="2" fill="url(#glint)" opacity=".55"/>
+  <rect x="-335" width="670" height="1331" fill="url(#reflection)"/>
+  {''.join(f'<rect x="-335" y="{v}" width="670" height="2.4" fill="url(#glint)" opacity=".7"/>' for v in sorted({edge for _,y,_,h in layout.values() for edge in (y+1,y+h-3.4)}))}
  </g>
 </g>
-<g font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif">{body}</g></svg>'''
-    (root/(name+'.svg')).write_text(svg+'\n',encoding='utf8')
+<g font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif">{''.join(content)}</g>
+</svg>'''
+    output.write_text(svg+'\n',encoding='utf8')
 
 def badge(x,caption,color):
     width=32+len(caption)*11
@@ -85,13 +86,12 @@ def static():
     tile('profile',1000,184,'<circle cx="93" cy="92" r="58" fill="url(#contact)"/>'+
          label(65,108,45,'JP',white,600)+label(180,74,46,'Jivitesh Pawar',white,700)+
          label(181,112,25,'Computer Science & Engineering  ·  NMIET, Pune',gray)+
-         label(181,147,23,'I write code, draw digital art and edit video.',gray)+line('M948 81l11 11-11 11'))
-    arrow=line('M437 52l19-19m-17 0h17v17',gray,3)
-    tile('queue',490,270,arrow+line('M34 37h10m-10 12h10m-10 12h10M54 37h32M54 49h24M54 61h15',mint,5)+
+         label(181,147,23,'I write code, draw digital art and edit video.',gray))
+    tile('queue',490,270,line('M34 37h10m-10 12h10m-10 12h10M54 37h32M54 49h24M54 61h15',mint,5)+
          label(32,111,37,'QueueCraft',white,700)+label(32,153,24,'Students take a token and track',gray)+
          label(32,185,24,'their place in line from a phone.',gray)+
          badge(32,'Node.js',mint)+badge(154,'Real-time',mint))
-    tile('physics',490,270,arrow+line('M34 63Q59 2 91 60',orange,4)+'<circle cx="78" cy="42" r="8" fill="#ffb04b"/>'+
+    tile('physics',490,270,line('M34 63Q59 2 91 60',orange,4)+'<circle cx="78" cy="42" r="8" fill="#ffb04b"/>'+
          label(32,111,37,'Physics Lab',white,700)+label(32,153,24,'Aim a slingshot and preview the',gray)+
          label(32,185,24,'flight path before you fire.',gray)+
          badge(32,'Python',orange)+badge(143,'Pygame',orange)+badge(254,'Pymunk',orange))
@@ -216,8 +216,9 @@ def refresh(name, fetch, render):
             if attempt<2:
                 time.sleep(3 * (attempt+1))
                 continue
-            if not (root/(name+'.svg')).is_file():
+            if not output.is_file():
                 raise
+            previous(name)
             print(f'::warning::Keeping previous {name} after three attempts ({type(error).__name__}).')
             return
     render(data)
@@ -227,3 +228,7 @@ if __name__=='__main__':
     if '--static' not in sys.argv:
         refresh('activity', snapshot, activity)
         refresh('calendar', contributions, calendar)
+    else:
+        previous('calendar')
+        previous('activity')
+    dashboard()
