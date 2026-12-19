@@ -1,8 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 135" width="1000" height="135">
+<style>
+@keyframes glide {
+  0%,100% { transform:translateX(70px) }
+  50% { transform:translateX(930px) }
+}
+.light { transform:translateX(700px); animation:glide 15s ease-in-out -3.2s infinite }
+.echo { animation-delay:-10.7s }
+@media (prefers-reduced-motion: reduce) { .light { animation:none } .echo { transform:translateX(300px) } }
+</style>
 <defs>
+<clipPath id="panel"><rect x="1" y="1" width="998" height="133" rx="40"/></clipPath>
+<radialGradient id="mist">
+ <stop stop-color="#c4a0ff" stop-opacity=".27"/>
+ <stop offset=".52" stop-color="#ab86ff" stop-opacity=".12"/>
+ <stop offset="1" stop-color="#8c74ff" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="rose">
+ <stop stop-color="#ff9ac8" stop-opacity=".19"/>
+ <stop offset="1" stop-color="#ff9ac8" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="aqua">
+ <stop stop-color="#78ecde" stop-opacity=".15"/>
+ <stop offset="1" stop-color="#78ecde" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="glint">
+ <stop stop-color="#a9f4fc" stop-opacity="0"/>
+ <stop offset=".32" stop-color="#b3baff" stop-opacity=".68"/>
+ <stop offset=".5" stop-color="#fff"/>
+ <stop offset=".72" stop-color="#ffb3de" stop-opacity=".62"/>
+ <stop offset="1" stop-color="#ffb3de" stop-opacity="0"/>
+</linearGradient>
 <linearGradient id="glass" x2=".25" y2="1"><stop stop-color="#343436"/><stop offset=".55" stop-color="#242426"/><stop offset="1" stop-color="#1b1b1d"/></linearGradient>
 <linearGradient id="edge" x2=".35" y2="1"><stop stop-color="#939395"/><stop offset=".48" stop-color="#464648"/><stop offset="1" stop-color="#38383a"/></linearGradient>
 <linearGradient id="contact" x2="0" y2="1"><stop stop-color="#99999e"/><stop offset="1" stop-color="#55555b"/></linearGradient>
 </defs>
 <rect x="1" y="1" width="998" height="133" rx="40" fill="url(#glass)" stroke="url(#edge)" stroke-width="1.6"/>
+<g clip-path="url(#panel)">
+ <g class="light">
+  <ellipse cx="0" cy="-8" rx="430" ry="105" fill="url(#mist)"/>
+  <ellipse cx="143" cy="-6" rx="215" ry="78.75" fill="url(#rose)"/>
+  <ellipse cx="-144" cy="0" rx="279.5" ry="89.25" fill="url(#aqua)"/>
+  <rect x="-430" y="1" width="860" height="2.5" fill="url(#glint)"/>
+ </g>
+ <g class="light echo" opacity=".78">
+  <ellipse cx="0" cy="143" rx="430" ry="78.75" fill="url(#aqua)"/>
+  <rect x="-430" y="132" width="860" height="2" fill="url(#glint)" opacity=".55"/>
+ </g>
+</g>
 <g font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif"><g transform="translate(56 46)"><rect x="-22" y="-22" width="44" height="44" rx="13" fill="#62e6ae" opacity=".14"/><path d="M-13 -10l11 10-11 10M3 10h12" fill="none" stroke="#62e6ae" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g><text x="92" y="55" font-size="26" font-weight="600" fill="#fafafa">Code</text><text x="34" y="105" font-size="21" font-weight="500" fill="#c1c1c6">C  ·  C++  ·  Python</text><g transform="translate(329 46)"><rect x="-22" y="-22" width="44" height="44" rx="13" fill="#ffb04b" opacity=".14"/><path d="M-13 12l3-10 18-18 8 8-18 18zM-10 2l8 8" fill="none" stroke="#ffb04b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g><text x="365" y="55" font-size="26" font-weight="600" fill="#fafafa">Create</text><text x="307" y="105" font-size="21" font-weight="500" fill="#c1c1c6">Canva  ·  ibis Paint X</text><g transform="translate(626 46)"><rect x="-22" y="-22" width="44" height="44" rx="13" fill="#c3a6ff" opacity=".14"/><path d="M0 -16Q2 -2 15 0Q2 2 0 16Q-2 2 -15 0Q-2 -2 0 -16Z" fill="none" stroke="#c3a6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g><text x="662" y="55" font-size="26" font-weight="600" fill="#fafafa">AI tools</text><text x="604" y="105" font-size="21" font-weight="500" fill="#c1c1c6">Claude Code  ·  ChatGPT  ·  Gemini</text></g></svg>
