@@ -2,6 +2,7 @@
 import json, os, sys
 from pathlib import Path
 from html import escape
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 from urllib.parse import urlencode
 
@@ -69,6 +70,18 @@ def snapshot():
     if commits['incomplete_results'] or prs['incomplete_results']:
         raise RuntimeError('Incomplete search. Keeping previous widgets.')
     c=next(iter(commits['items']),None)
+    # Search can skip forks and repositories that have not been indexed.
+    if not c:
+        candidates=[]
+        for repo in sorted(projects,key=lambda r:r['pushed_at'],reverse=True)[:20]:
+            try:
+                rows=get('repos/'+repo['full_name']+'/commits',author=user,per_page=1)
+            except HTTPError as error:
+                if error.code in (404,409): continue
+                raise
+            if rows:
+                candidates.append(dict(rows[0],repository=repo))
+        c=max(candidates,key=lambda row:row['commit']['committer']['date'],default=None)
     p=next(iter(prs['items']),None)
     return [str(len(repos)), (last['name']+' · '+last['pushed_at'][:16].replace('T',' ')+' UTC') if last else '—',
             c['repository']['name']+' · '+c['sha'][:7] if c else '—',
