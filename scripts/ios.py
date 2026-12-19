@@ -20,7 +20,7 @@ def line(d,c=gray,w=3):
 
 layout={'profile':(0,0,1000,184),'queue':(0,204,490,270),'physics':(510,204,490,270),
         'tools':(0,494,1000,135),'calendar':(0,649,1000,390),'activity':(0,1059,1000,342)}
-output=root/'cherry.svg'
+output=root/'crimson.svg'
 bodies={}
 
 def tile(name,width,height,body):
@@ -36,7 +36,7 @@ def dashboard():
     for name,(x,y,w,h) in layout.items():
         panels.append(f'<rect x="{x+1}" y="{y+1}" width="{w-2}" height="{h-2}" rx="40"/>')
         content.append(f'<g transform="translate({x} {y})"><!--start-{name}-->{bodies[name]}<!--end-{name}--></g>')
-    svg=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1401" width="1000" height="1401">
+    svg=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 1040 1441" width="1040" height="1441">
 <style>
 @keyframes sky {{
   0%,100% {{ transform:translate(480px,-70px) }}
@@ -56,12 +56,18 @@ def dashboard():
 @media (prefers-reduced-motion:reduce) {{ .sky,.dawn,.tint {{ animation:none }} }}
 </style>
 <defs>
-<clipPath id="panels">{''.join(panels)}</clipPath>
+<clipPath id="canvas"><rect x="-20" y="-20" width="1040" height="1441" rx="56"/></clipPath>
 <radialGradient id="ruby"><stop offset="0" stop-color="#d40936" stop-opacity="1"/><stop offset="0.25" stop-color="#95001f" stop-opacity="0.85"/><stop offset="0.56" stop-color="#610014" stop-opacity="0.43"/><stop offset="1" stop-color="#210005" stop-opacity="0"/></radialGradient>
 <radialGradient id="wine"><stop offset="0" stop-color="#8f0027" stop-opacity="1"/><stop offset="0.34" stop-color="#620017" stop-opacity="0.82"/><stop offset="0.72" stop-color="#48000e" stop-opacity="0.32"/><stop offset="1" stop-color="#170003" stop-opacity="0"/></radialGradient>
 <radialGradient id="cherry"><stop offset="0" stop-color="#f51b40" stop-opacity="1"/><stop offset="0.13" stop-color="#d6062d" stop-opacity="1"/><stop offset="0.22" stop-color="#ad0023" stop-opacity="1"/><stop offset="0.36" stop-color="#82001b" stop-opacity="0.82"/><stop offset="0.57" stop-color="#5c0011" stop-opacity="0.58"/><stop offset="0.78" stop-color="#350009" stop-opacity="0.23"/><stop offset="1" stop-color="#160003" stop-opacity="0"/></radialGradient>
-<linearGradient id="glass" x2=".25" y2="1"><stop stop-color="#10090a"/><stop offset=".55" stop-color="#080506"/><stop offset="1" stop-color="#000000"/></linearGradient>
-<linearGradient id="edge" x2=".35" y2="1"><stop stop-color="#936c72"/><stop offset=".48" stop-color="#493237"/><stop offset="1" stop-color="#36262a"/></linearGradient>
+<linearGradient id="glass" x2=".32" y2="1">
+ <stop stop-color="#fff1f4" stop-opacity=".11"/><stop offset=".35" stop-color="#ffdeea" stop-opacity=".045"/>
+ <stop offset="1" stop-color="#120008" stop-opacity=".24"/>
+</linearGradient>
+<linearGradient id="edge" x2=".35" y2="1">
+ <stop stop-color="#fff2f4" stop-opacity=".58"/><stop offset=".48" stop-color="#ffc1d0" stop-opacity=".18"/>
+ <stop offset="1" stop-color="#ffd8da" stop-opacity=".28"/>
+</linearGradient>
 <linearGradient id="contact" x2="0" y2="1"><stop stop-color="#99999e"/><stop offset="1" stop-color="#55555b"/></linearGradient>
 <linearGradient id="shade" x2="0" y2="1">
  <stop stop-color="#000000" stop-opacity=".13"/><stop offset=".1" stop-color="#000000" stop-opacity=".32"/>
@@ -69,8 +75,9 @@ def dashboard():
  <stop offset="1" stop-color="#000000" stop-opacity="0"/>
 </linearGradient>
 </defs>
-<g fill="url(#glass)" stroke="url(#edge)" stroke-width="1.6">{''.join(panels)}</g>
-<g clip-path="url(#panels)">
+<g clip-path="url(#canvas)">
+ <rect x="-20" y="-20" width="1040" height="1441" fill="#080103"/>
+ <ellipse cx="540" cy="610" rx="600" ry="700" fill="url(#wine)" opacity=".28"/>
  <g class="sky">
   <ellipse rx="660" ry="480" fill="url(#ruby)"/>
   <ellipse class="tint" rx="735" ry="520" fill="url(#wine)"/>
@@ -86,7 +93,8 @@ def dashboard():
   <ellipse class="tint" rx="970" ry="580" fill="url(#wine)"/>
   <ellipse rx="620" ry="305" fill="url(#cherry)"/>
  </g>
- <rect width="1000" height="1401" fill="url(#shade)"/>
+ <rect x="-20" y="-20" width="1040" height="1441" fill="url(#shade)"/>
+ <g fill="url(#glass)" stroke="url(#edge)" stroke-width="1.7">{''.join(panels)}</g>
 </g>
 <g font-family="-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif">{''.join(content)}</g>
 </svg>'''
